@@ -135,3 +135,5 @@ And of course the different sections can be accessed by replacing IsShown with t
 **In My Honest Opinion:** `mod_IMHO_loaded`
 
 **Community Name Packs:** `CNP_loaded`
+
+**Custom Title Form of Address:** `CTFA_is_loaded`
