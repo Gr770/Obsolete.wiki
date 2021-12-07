@@ -1,3 +1,5 @@
+# Global Variable Setup for UNIUI
+
 Global Startup Variables are _required_ for UNIUI to detect when your mod is loaded. 
 
 Thankfully this is the easiest thing to add to your mod for compatibility. Let's go through it.
