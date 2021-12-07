@@ -4,11 +4,11 @@ Global Startup Variables are _required_ for UNIUI to detect when your mod is loa
 
 Thankfully this is the easiest thing to add to your mod for compatibility. Let's go through it.
 
-First you'll want to set up an on_action file in your common/on_action folder with a custom file name. Be sure to make it UTF-8 BOM.
+First you'll want to set up an on_action file in your `common/on_action` folder with a custom file name. Be sure to make it UTF-8 BOM.
 
 ![](https://i.imgur.com/rDxFZiB.png)
 
-Inside the on_actions you want to set up an on_Action for game start
+Inside the on_actions you want to set up an on_action for game start
 
 ```
 on_game_start = {
@@ -41,7 +41,82 @@ Perfect! Now all you'll need to do is let the UNIUI Team know what is your varia
 
 
 
+# Using Global Vars for UI
 
+For using the global vars from other mods in your own unique gui files, you'll want to set up a scripted gui and or scripted triggers.
+In this example we'll be using sgui. Create a unique file under `common/scripted_guis` with UTF-8 BOM.
+
+For simplicity we will want to call our sgui something like `mod_is_loaded_sgui`
+
+```
+StA_is_loaded_sgui = {
+}
+```
+
+Global vars can be access true any scope type and you'll likely just want to call the sgui through the player so set the scope type to the character.
+
+```
+StA_is_loaded_sgui = {
+    scope = character 
+}
+```
+
+Now we mostly want to determine if the gui element can be shown so we want to use the trigger under `is_shown`
+
+```
+StA_is_loaded_sgui = {
+    scope = character
+    is_shown = {
+        exists = global_var:mod_StA_active
+    } 
+}
+```
+
+The good news is you can use `exists = global_var:mod_active` to also detirmine if a button can be clicked and determine which effects will happen.
+
+```
+my_sgui = {
+    scope = character
+    is_shown = {
+        exists = global_var:mod_StA_active
+        other_triggers....
+    }
+    is_valid = {
+        exists = global_var:mod_StA_active
+        other_triggers....
+    }
+    effect = {
+         IF = {
+             limit = {
+                 exists = global_var:mod_StA_active
+                 other_triggers....
+             }
+             effects...
+         }
+         else = {
+             effects...
+         }
+    }
+}
+```
+
+Calling the sgui is pretty simple for our basic visibility sgui above we would use the below in most cases
+
+`GetScriptedGui('StA_is_loaded_sgui').IsShown(GuiScope.SetRoot(Character.MakeScope).End)`
+
+And of course the different sections can be accessed by replacing IsShown with the following:
+
+`is_shown` > `GetScriptedGui('my_sgui').IsShown(GuiScope.SetRoot(Character.MakeScope).End)`
+
+`is_valid` > `GetScriptedGui('my_sgui').IsValid(GuiScope.SetRoot(Character.MakeScope).End)`
+
+`effect` > `GetScriptedGui('my_sgui').Execute(GuiScope.SetRoot(Character.MakeScope).End)`
+
+`is_shown` Tooltip > `GetScriptedGui('my_sgui').IsShownTooltip(GuiScope.SetRoot(Character.MakeScope).End)`
+
+`is_valid` Tooltip > `GetScriptedGui('my_sgui').IsValidTooltip(GuiScope.SetRoot(Character.MakeScope).End)`
+
+`effect` Tooltip > `GetScriptedGui('my_sgui').ExecuteTooltip(GuiScope.SetRoot(Character.MakeScope).End)`
 
 
 ### Current List of Global Vars
