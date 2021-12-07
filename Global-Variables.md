@@ -133,3 +133,5 @@ And of course the different sections can be accessed by replacing IsShown with t
 **Terms and Conditions May Apply:** `mod_TCMA_loaded`
 
 **In My Honest Opinion:** `mod_IMHO_loaded`
+
+**Community Name Packs:** `CNP_loaded`
