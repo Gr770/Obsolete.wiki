@@ -23,13 +23,13 @@ Then from there you can place the set setup on_action right below it as follows.
 ```
 on_game_start = {
     on_action = {
-        on_your_mod_name_here_start
+        <on_your_mod_name>_here_start
     }
 }
 on_your_mod_name_here_start = {
     effect = {
         set_global_variable = {
-	    name = Mod_is_loaded
+	    name = <ModName>_is_loaded
 	    value = yes
 	}
     }
@@ -46,7 +46,7 @@ Perfect! Now all you'll need to do is let the UNIUI Team know what is your varia
 For using the global vars from other mods in your own unique gui files, you'll want to set up a scripted gui and or scripted triggers.
 In this example we'll be using sgui. Create a unique file under `common/scripted_guis` with UTF-8 BOM.
 
-For simplicity we will want to call our sgui something like `mod_is_loaded_sgui`
+For simplicity we will want to call our sgui something like `<mod>_is_loaded_sgui`
 
 ```
 StA_is_loaded_sgui = {
@@ -72,23 +72,23 @@ StA_is_loaded_sgui = {
 }
 ```
 
-The good news is you can use `exists = global_var:mod_active` to also detirmine if a button can be clicked and determine which effects will happen.
+The good news is you can use `exists = global_var:<modname>_active` to also determine if a button can be clicked and determine which effects will happen.
 
 ```
-my_sgui = {
+<my_mod_name>_sgui = {
     scope = character
     is_shown = {
-        exists = global_var:mod_StA_active
+        exists = global_var:<modname>_active
         other_triggers....
     }
     is_valid = {
-        exists = global_var:mod_StA_active
+        exists = global_var:<modname>_active
         other_triggers....
     }
     effect = {
          IF = {
              limit = {
-                 exists = global_var:mod_StA_active
+                 exists = global_var:<modname>_active
                  other_triggers....
              }
              effects...
@@ -106,17 +106,17 @@ Calling the sgui is pretty simple for our basic visibility sgui above we would u
 
 And of course the different sections can be accessed by replacing IsShown with the following:
 
-`is_shown` > `GetScriptedGui('my_sgui').IsShown(GuiScope.SetRoot(Character.MakeScope).End)`
+`is_shown` > `GetScriptedGui('<my_mod_name>_sgui').IsShown(GuiScope.SetRoot(Character.MakeScope).End)`
 
-`is_valid` > `GetScriptedGui('my_sgui').IsValid(GuiScope.SetRoot(Character.MakeScope).End)`
+`is_valid` > `GetScriptedGui('<my_mod_name>_sgui').IsValid(GuiScope.SetRoot(Character.MakeScope).End)`
 
-`effect` > `GetScriptedGui('my_sgui').Execute(GuiScope.SetRoot(Character.MakeScope).End)`
+`effect` > `GetScriptedGui('<my_mod_name>_sgui').Execute(GuiScope.SetRoot(Character.MakeScope).End)`
 
-`is_shown` Tooltip > `GetScriptedGui('my_sgui').IsShownTooltip(GuiScope.SetRoot(Character.MakeScope).End)`
+`is_shown` Tooltip > `GetScriptedGui('<my_mod_name>_sgui').IsShownTooltip(GuiScope.SetRoot(Character.MakeScope).End)`
 
-`is_valid` Tooltip > `GetScriptedGui('my_sgui').IsValidTooltip(GuiScope.SetRoot(Character.MakeScope).End)`
+`is_valid` Tooltip > `GetScriptedGui('<my_mod_name>_sgui').IsValidTooltip(GuiScope.SetRoot(Character.MakeScope).End)`
 
-`effect` Tooltip > `GetScriptedGui('my_sgui').ExecuteTooltip(GuiScope.SetRoot(Character.MakeScope).End)`
+`effect` Tooltip > `GetScriptedGui('<my_mod_name>_sgui').ExecuteTooltip(GuiScope.SetRoot(Character.MakeScope).End)`
 
 
 ### Current List of Global Vars
@@ -137,3 +137,5 @@ And of course the different sections can be accessed by replacing IsShown with t
 **Community Name Packs:** `CNP_loaded`
 
 **Custom Title Form of Address:** `CTFA_is_loaded`
+
+**Biography:** `chronicle_mod_version`
