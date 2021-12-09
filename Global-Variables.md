@@ -124,7 +124,7 @@ And of course the different sections can be accessed by replacing IsShown with t
 
 **Kingdom of Heaven:** `KoH_is_loaded` (uses Res Publica)
 
-**Core Title Inheritance:** `CTI_is_loaded` (awaiting mod update)
+**Core Title Inheritance:** `CTI_is_loaded`
 
 **Submission to Authority:** `mod_StA_active`
 
