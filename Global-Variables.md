@@ -136,6 +136,6 @@ And of course the different sections can be accessed by replacing IsShown with t
 
 **Community Name Packs:** `CNP_loaded`
 
-**Custom Title Form of Address:** `CTFA_is_loaded`
+**Custom Title Form of Address:** `CTFA_vanity_title_0`
 
 **Biography:** `chronicle_mod_version`
