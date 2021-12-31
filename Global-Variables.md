@@ -142,4 +142,6 @@ And of course the different sections can be accessed by replacing IsShown with t
 
 **Inherichance:** `Inherichance_is_loaded`
 
-**Res Publica:** 
+Special Requirements
+
+**Res Publica:** `play_house_heads` and `play_republic_leaders` Use `OR = {} to check these
