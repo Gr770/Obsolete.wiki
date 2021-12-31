@@ -12,7 +12,7 @@ Inside the on_actions you want to set up an on_action for game start
 
 ```
 on_game_start = {
-    on_action = {
+    on_actions = {
         on_your_mod_name_here_start
     }
 }
