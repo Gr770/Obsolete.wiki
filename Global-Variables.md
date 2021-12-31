@@ -144,4 +144,4 @@ And of course the different sections can be accessed by replacing IsShown with t
 
 Special Requirements
 
-**Res Publica:** `play_house_heads` and `play_republic_leaders` Use `OR = {} to check these
+**Res Publica:** `play_house_heads` and `play_republic_leaders` Use `OR = {}` to check these
