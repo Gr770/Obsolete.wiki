@@ -126,16 +126,20 @@ And of course the different sections can be accessed by replacing IsShown with t
 
 **Core Title Inheritance:** `CTI_is_loaded`
 
-**Submission to Authority:** `mod_StA_active`
+**Submission to Authority:** `StA_is_loaded`
 
-**Prisoners of War:** `mod_PoW_loaded`
+**Prisoners of War:** `PoW_is_loaded`
 
-**Terms and Conditions May Apply:** `mod_TCMA_loaded`
+**Terms and Conditions May Apply:** `TCMA_is_loaded`
 
-**In My Honest Opinion:** `mod_IMHO_loaded`
+**In My Honest Opinion:** `IMHO_is_loaded`
 
 **Community Name Packs:** `CNP_loaded`
 
 **Custom Title Form of Address:** `CTFA_vanity_title_0`
 
 **Biography:** `chronicle_mod_version`
+
+**Inherichance:** `Inherichance_is_loaded`
+
+**Res Publica:** 
