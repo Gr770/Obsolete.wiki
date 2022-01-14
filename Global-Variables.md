@@ -145,3 +145,26 @@ And of course the different sections can be accessed by replacing IsShown with t
 Special Requirements
 
 **Res Publica:** `play_house_heads` and `play_republic_leaders` Use `OR = {}` to check these
+
+# Getting rid of startup errors
+
+When creating a global variable that can be used in UniUI, but that you don't use in your mod yourself, when your mod is loaded without UniUI, it will throw this error on game start:
+
+`[16:15:21][jomini_effect.cpp:311]: Variable '<your_mod_name>_is_loaded' is set but is never used`
+
+To get rid of this error and clean up your error log, you can create an error suppression event: even vanilla does this!
+
+Just make an event file with the following content:
+
+```namespace = <your_mod_name>_error_suppression
+
+<your_mod_name>_error_suppression.0001 = {
+  hidden = yes
+  trigger = {
+    exists = global_var:<your_mod_name>_is_loaded
+  }
+  effect = {
+  }
+}```
+
+With this, the game will consider the variable as being used, and will stop throwing that error everytime your mod is loaded without UniUI.
