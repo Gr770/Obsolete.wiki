@@ -156,7 +156,8 @@ To get rid of this error and clean up your error log, you can create an error su
 
 Just make an event file with the following content:
 
-```namespace = <your_mod_name>_error_suppression
+```
+namespace = <your_mod_name>_error_suppression
 
 <your_mod_name>_error_suppression.0001 = {
   hidden = yes
@@ -165,6 +166,7 @@ Just make an event file with the following content:
   }
   effect = {
   }
-}```
+}
+```
 
 With this, the game will consider the variable as being used, and will stop throwing that error everytime your mod is loaded without UniUI.
