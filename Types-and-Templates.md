@@ -64,10 +64,12 @@ type your_button = button {
  block "button_onclick" {
   onclick = "[<...>]"
  }
-}```
+}
+```
 
 When invoking the type:
-```your_button = {
+```
+your_button = {
  blockoverride "button_onclick" {
  }
 }
