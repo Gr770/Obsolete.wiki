@@ -41,7 +41,7 @@ Then in your gui file, if you use
 ```
 your_button = {}
 ```
-It will do a basic text replacement, and work just like before. But now if you add a `onclick` parameter to your type, all buttons 
+It will do a basic text replacement, and work just like before. But now if you add a `onclick` parameter to your type, all your buttons will get that behavior, without having to modify each one of them.
 
 
 ## Appending to Types
