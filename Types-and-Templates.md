@@ -48,15 +48,18 @@ It will do a basic text replacement, and work just like before. But now if you a
 
 You can also add things to a type.
 If you want a different onclick for each button, you can use:
-```your_button = {
+```
+your_button = {
  onclick = "[<...>]"
-}```
+}
+```
 so _this_ particular button will have _that_ particular behaviour.
 
 This example is quite simple, but to ensure that what you append to a type is inserted right where it needs to be, you can use blockoverrides.
 
 In your type, define a block:
-```type your_button = button {
+```
+type your_button = button {
  text = "YOUR_LOC_KEY"
  block "button_onclick" {
   onclick = "[<...>]"
@@ -67,11 +70,14 @@ When invoking the type:
 ```your_button = {
  blockoverride "button_onclick" {
  }
-}```
+}
+```
 this will _remove_ the default onclick behavior from that instance of the button.
-```your_button = {
+```
+your_button = {
  blockoverride "button_onclick" {
   onclick = "[<...>]"
  }
-}```
+}
+```
 this will replace the default behavior with another one, specific to that instance of the button.
