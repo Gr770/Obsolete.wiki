@@ -15,7 +15,7 @@ A Type is a predefined widget that you can plug in.
 If you want to display a button in GUI, you might use this:
 ```
 button = {
- text = "YOUR_LOCK_KEY"
+   text = "YOUR_LOCK_KEY"
 }
 ```
 If you use the same button 3 times in various places, you'll copy/paste that 3 times in your GUI script.
@@ -28,12 +28,12 @@ Be careful about the use of `=` and brackets there, which is unusual:
 
 ```
 Types your_types {
- Type your_button = button {
-  text = "YOUR_LOC_KEY"
- }
- Type your_widget = widget {
-   <...>
- }
+   Type your_button = button {
+      text = "YOUR_LOC_KEY"
+   }
+   Type your_widget = widget {
+      <...>
+   }
 }
 ```
 
@@ -50,7 +50,7 @@ You can also add things to a type.
 If you want a different onclick for each button, you can use:
 ```
 your_button = {
- onclick = "[<...>]"
+   onclick = "[<...>]"
 }
 ```
 so _this_ particular button will have _that_ particular behaviour.
@@ -60,26 +60,26 @@ This example is quite simple, but to ensure that what you append to a type is in
 In your type, define a block:
 ```
 type your_button = button {
- text = "YOUR_LOC_KEY"
- block "button_onclick" {
-  onclick = "[<...>]"
- }
+   text = "YOUR_LOC_KEY"
+   block "button_onclick" {
+      onclick = "[<...>]"
+   }
 }
 ```
 
-When invoking the type:
+When invoking the type, this will _remove_ the default onclick behavior from that instance of the button:
 ```
 your_button = {
- blockoverride "button_onclick" {
- }
+   blockoverride "button_onclick" {
+   }
 }
 ```
-this will _remove_ the default onclick behavior from that instance of the button.
+while this will _replace_ the default behavior with another one, specific to that instance of the button:
 ```
 your_button = {
- blockoverride "button_onclick" {
-  onclick = "[<...>]"
- }
+   blockoverride "button_onclick" {
+      onclick = "[<...>]"
+   }
 }
 ```
-this will replace the default behavior with another one, specific to that instance of the button.
+
